@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<StackPane fx:id="root" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mysystem.view.WelcomeController">
+   <children>
+      <ImageView fx:id="backgroundImage" mouseTransparent="true" pickOnBounds="true" StackPane.alignment="BOTTOM_CENTER">
+         <image>
+            <Image url="@../../images/welcome-bg.png" />
+         </image>
+      </ImageView>
+      <BorderPane fx:id="bp" prefHeight="600.0" prefWidth="1000.0" stylesheets="@SystemDesign.css">
+          <!-- Top decorative element -->
+          <top>
+              <HBox alignment="CENTER" styleClass="top-bar">
+                  <Label styleClass="top-label" text="满满楼 • Man Man Restaurant" />
+              </HBox>
+          </top>
+
+          <center>
+              <VBox alignment="CENTER" spacing="40.0" styleClass="welcome-container">
+                  <VBox alignment="CENTER" spacing="10.0" styleClass="welcome-message">
+                      <Label styleClass="welcome-subtitle" text="Welcome to" />
+                      <Label styleClass="welcome-title" text="Man Man Restaurant" />
+                      <Label styleClass="welcome-chinese-title" text="满满楼" />
+                  </VBox>
+
+                  <HBox alignment="CENTER" spacing="5.0" styleClass="separator-hbox">
+                      <Rectangle height="3" styleClass="decorative-bar" width="40" />
+                      <Rectangle height="3" styleClass="decorative-bar-main" width="80" />
+                      <Rectangle height="3" styleClass="decorative-bar" width="40" />
+                  </HBox>
+
+                  <VBox alignment="CENTER" spacing="20.0" styleClass="role-selection-container">
+                      <Label styleClass="role-prompt" text="Please select your role:" />
+      
+                                              <HBox alignment="CENTER" spacing="40.0" styleClass="role-buttons-container">
+                          <!-- Staff Button -->
+                          <VBox alignment="CENTER" spacing="15.0" styleClass="role-selection-box">
+                              <ImageView fitHeight="80.0" fitWidth="80.0" preserveRatio="true" styleClass="role-icon">
+                                  <Image url="@/images/staff-icon.png" />
+                              </ImageView>
+                              <Button mnemonicParsing="false" onAction="#handleStaff" text="I'm Staff">
+                           <styleClass>
+                              <String fx:value="role-button" />
+                              <String fx:value="staff-button" />
+                           </styleClass>
+                        </Button>
+                          </VBox>
+
+                          <VBox alignment="CENTER" spacing="15.0" styleClass="role-selection-box">
+                              <ImageView fitHeight="80.0" fitWidth="80.0" preserveRatio="true" styleClass="role-icon">
+                                  <Image url="@/images/customer-icon.png" />
+                              </ImageView>
+                              <Button mnemonicParsing="false" onAction="#handleCustomer" text="I'm Customer">
+                           <styleClass>
+                              <String fx:value="customer-button" />
+                              <String fx:value="role-button" />
+                           </styleClass>
+                        </Button>
+                          </VBox>
+                      </HBox>
+                  </VBox>
+              </VBox>
+          </center>
+
+          <bottom>
+              <HBox alignment="CENTER" styleClass="bottom-bar">
+                  <Label styleClass="bottom-label" text="Serving authentic Chinese cuisine since 2023" />
+              </HBox>
+          </bottom>
+      </BorderPane>
+   </children>
+</StackPane>
